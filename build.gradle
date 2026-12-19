@@ -1,0 +1,82 @@
+
+plugins {
+    id 'application'
+    id 'org.springframework.boot' version '4.2.0'
+}
+
+repositories {
+    mavenCentral()
+}
+
+// Version variables
+def lombokVersion = '1.18.48'
+def springBootVersion = '4.2.0'
+def springCloudVersion = '2026.0.0'
+def jjwtVersion = '0.13.0'
+
+
+dependencies {
+    // Spring Boot BOM
+    implementation platform(
+            "org.springframework.boot:spring-boot-dependencies:$springBootVersion"
+    )
+
+    // Spring Cloud BOM
+    implementation platform(
+            "org.springframework.cloud:spring-cloud-dependencies:$springCloudVersion"
+    )
+
+    // Spring Boot starters
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-kafka'
+
+    // Prometheus
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+
+    // Spring Cloud
+    implementation 'org.springframework.cloud:spring-cloud-starter-bootstrap'
+
+    // ModelMapper
+    implementation 'org.modelmapper:modelmapper:3.2.8'
+
+    // MySQL
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // Lombok
+    compileOnly "org.projectlombok:lombok:$lombokVersion"
+    annotationProcessor "org.projectlombok:lombok:$lombokVersion"
+
+    testCompileOnly "org.projectlombok:lombok:$lombokVersion"
+    testAnnotationProcessor "org.projectlombok:lombok:$lombokVersion"
+
+    // Guava
+    implementation 'com.google.guava:guava:33.8.0-jre'
+
+    // JJWT
+    implementation "io.jsonwebtoken:jjwt-api:$jjwtVersion"
+    runtimeOnly "io.jsonwebtoken:jjwt-impl:$jjwtVersion"
+    runtimeOnly "io.jsonwebtoken:jjwt-jackson:$jjwtVersion"
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test-classic'
+}
+
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'org.example.App'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
